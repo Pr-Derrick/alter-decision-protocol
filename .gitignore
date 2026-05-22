@@ -1,0 +1,24 @@
+# macOS / system files
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+*.log
+
+# Private / personal files — never commit
+*_PRIVATE_FULL*
+*_Personal_OS*
+*_Career_*
+*_ChatContext*
+*coaching*
+*health*
+*immigration*
+*Derrick_*
+*Strawberryme*
+*.xlsx
+
+# Temporary files
+*.tmp
+*.bak
