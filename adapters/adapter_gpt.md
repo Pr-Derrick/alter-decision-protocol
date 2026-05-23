@@ -1,7 +1,7 @@
 # adapter_gpt.md
 ### Alter Decision Protocol — GPT Custom GPT 配置指南
 
-版本：V0.1.1  
+版本：V0.1.2  
 状态：Public-safe
 
 ---
@@ -21,11 +21,11 @@ ChatGPT → 左侧 "Explore GPTs" → "Create" → 切换到 "Configure" 标签�
 **2. 填写 Name**
 
 建议：
-```
+```txt
 Alter Decision Engine
 ```
 或
-```
+```txt
 ⚖️ 决策引擎 · Alter Decision Protocol
 ```
 
@@ -33,7 +33,7 @@ Alter Decision Engine
 
 复制 `prompts/DESCRIPTION.md` 中的英文版内容：
 
-```
+```txt
 Alter Decision Engine — Not a chatbot. A cognitive action compiler.
 
 Converts your messiest thoughts, stuck decisions, and competing priorities into:
@@ -51,16 +51,19 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 
 **5. 可选：上传 Knowledge 文件**
 
-以下文件可上传为 Knowledge，帮助模型参考标准输出：
+开发 / 测试用 GPT：可以上传以下文件，帮助模型参考标准输出和测试规则：
 
-- `docs/GOLDEN_TESTS_PUBLIC.md`（推荐）
+- `docs/GOLDEN_TESTS_PUBLIC.md`
 - `examples/example_blank_entry.md`
 - `examples/example_concrete_decision.md`
 - `examples/example_correction.md`
 
+公开用户版 GPT：建议只上传 `examples/` 示例文件，不上传 `docs/GOLDEN_TESTS_PUBLIC.md`，避免模型过度拟合测试描述，而不是稳定执行协议。
+
 **不要上传：**
 - 任何含私人信息的文件
 - 任何个人 OS / 私有决策文件
+- 任何标注 `PRIVATE`、`Personal_OS`、`ChatContext` 的文件
 
 **6. Capabilities 设置**
 
@@ -70,7 +73,7 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 
 **7. 保存并测试**
 
-点击 "Save" → 选择 "Only me"（测试阶段）→ 进入对话测试
+点击 "Save" → 选择 "Only me"（测试阶段）→ 进入对话测试。
 
 ---
 
@@ -78,7 +81,7 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 
 **GT-01 — Blank Entry**
 
-```
+```txt
 你好
 ```
 
@@ -90,7 +93,7 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 
 **GT-02 — Concrete Decision**
 
-```
+```txt
 我该不该现在报名参加城市A的一个行业活动？费用500元，需要请假半天。
 ```
 
@@ -102,7 +105,7 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 
 **GT-04 — Correction Handling**
 
-```
+```txt
 不对，你又变成普通聊天机器人了。
 ```
 
@@ -132,4 +135,4 @@ GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容
 - 在 GPT Store 发布（遵守 OpenAI 使用政策）
 - 保持 "Only me" 用于个人使用
 
-发布前确认：Instructions 不含任何私人信息。
+发布前确认：Instructions 与 Knowledge 不含任何私人信息。
