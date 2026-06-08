@@ -1,171 +1,167 @@
 # OPEN_SOURCE_PACKAGE_MAP.md
-### Alter Decision Protocol — 核心文件包说明
+### Alter Decision Protocol — Core File Package Map
 
 Version: V1.0  
 Status: Public-safe
 
 ---
 
-## 总览
+## Overview
 
-本协议的核心由 **4 个文件** 构成。所有其他文件都是这 4 个核心文件的扩展或适配。
+The core of this protocol is made up of **4 files**. Every other file is an extension or adapter of these 4 core files.
 
-| # | 文件 | 用途 | 必须 |
+| # | File | Purpose | Required |
 |---|---|---|---|
-| 1 | `prompts/MASTER_INSTRUCTIONS.md` | 核心 System Instructions | ✅ 必须 |
-| 2 | `prompts/DESCRIPTION.md` | 平台 Description 字段 | ✅ 必须 |
-| 3 | `docs/GOLDEN_TESTS_PUBLIC.md` | 验证协议是否正确运行 | ✅ 必须 |
-| 4 | `docs/PLATFORM_SETUP_GUIDE.md` | 分平台粘贴操作指南 | ✅ 推荐 |
+| 1 | `prompts/MASTER_INSTRUCTIONS.md` | Core System Instructions | ✅ Required |
+| 2 | `prompts/DESCRIPTION.md` | Platform Description field copy | ✅ Required |
+| 3 | `docs/GOLDEN_TESTS_PUBLIC.md` | Verifies the protocol runs correctly | ✅ Required |
+| 4 | `docs/PLATFORM_SETUP_GUIDE.md` | Per-platform paste instructions | ✅ Recommended |
 
 ---
 
-## 核心文件详细说明
+## Core file details
 
 ---
 
-### 文件 1：`prompts/MASTER_INSTRUCTIONS.md`
+### File 1: `prompts/MASTER_INSTRUCTIONS.md`
 
-**用途：**  
-这是整个协议的核心。粘贴到任意大模型平台的 System Instructions 字段后，该平台将按照决策引擎模式运行。
+**Purpose:**  
+This is the core of the entire protocol. Once pasted into the System Instructions field of any LLM platform, that platform runs in decision-engine mode.
 
-**包含内容：**
-- Entry Mode Router（5 种入口模式）
-- Runtime State Contract（active_topic、session_facts 等）
-- Output Contract（输出必须包含的字段）
-- Action Compilation 格式
-- Anti-fake-work 规则
+**Contents:**
+- Entry Mode Router (5 entry modes)
+- Runtime State Contract (active_topic, session_facts, etc.)
+- Output Contract (fields the output must include)
+- Action Compilation format
+- Anti-fake-work rules
 - Counterargument Protocol
-- 输出长度控制
+- Output length control
 
-**推荐文件名：**
+**Recommended filename:**
 ```
 MASTER_INSTRUCTIONS.md
-MASTER_INSTRUCTIONS_CN.md  ← 中文平台专用版
 ```
 
-**复制到哪些平台：**
-- GPT Custom Instructions → Instructions 字段
+**Where to copy it:**
+- GPT Custom Instructions → Instructions field
 - Gemini Gems → System Instructions
 - Claude Project → Project Instructions
-- 豆包智能体 → 系统提示词
-- 腾讯元宝 → 提示词设置
-- DeepSeek / Kimi / Qwen → System Prompt
+- Other LLM platforms → System Prompt
 
-**注意：**
-- 不要上传私人版本
-- 不要在 Instructions 里写任何个人信息
+**Note:**
+- Do not upload the private version
+- Do not put any personal information in the Instructions
 
 ---
 
-### 文件 2：`prompts/DESCRIPTION.md`
+### File 2: `prompts/DESCRIPTION.md`
 
-**用途：**  
-平台展示给用户的简短描述。让用户了解这个 AI 做什么、不做什么。
+**Purpose:**  
+The short description shown to users on the platform. It tells users what this AI does and does not do.
 
-**包含内容：**
-- 一句话定位
-- 核心功能点（3-5 条）
-- 不做什么
-- 适合什么用户
+**Contents:**
+- One-line positioning
+- Core capability points (3-5)
+- What it does not do
+- Who it's for
 
-**推荐文件名：**
+**Recommended filename:**
 ```
 DESCRIPTION.md
-DESCRIPTION_CN.md  ← 中文版
 ```
 
-**复制到哪些平台：**
-- GPT → Description 字段（约 200 字）
-- Gemini Gems → 描述
+**Where to copy it:**
+- GPT → Description field (~200 chars)
+- Gemini Gems → Description
 - Claude Project → Project Description
-- 豆包/元宝/Kimi → 角色描述
+- Other LLM platforms → role/character description
 
-**注意：**
-- Description 字段通常有字数限制，保持精简
-- 不写"AI 人生导师"之类的描述
+**Note:**
+- The Description field usually has a length limit; keep it concise
+- Do not describe it as an "AI life coach" or similar
 
 ---
 
-### 文件 3：`docs/GOLDEN_TESTS_PUBLIC.md`
+### File 3: `docs/GOLDEN_TESTS_PUBLIC.md`
 
-**用途：**  
-10 条标准化测试，验证你的平台配置是否正确运行决策引擎协议。
+**Purpose:**  
+10 standardized tests that verify your platform configuration runs the decision-engine protocol correctly.
 
-**包含内容：**
-- 10 条匿名测试 prompt
-- 每条测试的期望输出
-- 通过标准（PASS / FAIL 判断逻辑）
-- 常见失败类型标签
+**Contents:**
+- 10 anonymous test prompts
+- The expected output for each test
+- Pass criteria (PASS / FAIL logic)
+- Common failure-type labels
 
-**推荐文件名：**
+**Recommended filename:**
 ```
 GOLDEN_TESTS_PUBLIC.md
 ```
 
-**使用方式：**
-- 手动复制每条 prompt 到你的平台
-- 对比期望输出
-- 记录 PASS / FAIL
+**How to use it:**
+- Manually copy each prompt into your platform
+- Compare against the expected output
+- Record PASS / FAIL
 
-**注意：**
-- 测试全部为匿名 public-safe
-- 不要用私有测试 prompt 提交到公开 repo
+**Note:**
+- All tests are anonymous and public-safe
+- Do not submit private test prompts to the public repo
 
 ---
 
-### 文件 4：`docs/PLATFORM_SETUP_GUIDE.md`
+### File 4: `docs/PLATFORM_SETUP_GUIDE.md`
 
-**用途：**  
-分平台的粘贴操作指南，说明每个平台的具体设置步骤。
+**Purpose:**  
+Per-platform paste instructions describing the specific setup steps for each platform.
 
-**包含内容：**
-- 7 个平台的 step-by-step 操作
-- 每个平台：Description / Instructions / Files / 不要上传什么 / 测试 prompt
+**Contents:**
+- Step-by-step setup for several platforms
+- For each platform: Description / Instructions / Files / what not to upload / test prompt
 
-**推荐文件名：**
+**Recommended filename:**
 ```
 PLATFORM_SETUP_GUIDE.md
 ```
 
 ---
 
-## 扩展文件（非必须）
+## Extension files (optional)
 
-| 文件 | 用途 |
+| File | Purpose |
 |---|---|
-| `prompts/ACTION_COMPILER.md` | 只提取 Action Compilation 模块，单独使用 |
-| `examples/example_blank_entry.md` | Blank 入口示例对话 |
-| `examples/example_concrete_decision.md` | Concrete Question 示例对话 |
-| `examples/example_correction.md` | Correction 处理示例对话 |
-| `adapters/adapter_gpt.md` | GPT 专用适配说明 |
-| `adapters/adapter_cn_models.md` | 中文模型专用适配说明 |
+| `prompts/ACTION_COMPILER.md` | Extracts the Action Compilation module for standalone use |
+| `examples/example_blank_entry.md` | Blank-entry example dialogue |
+| `examples/example_concrete_decision.md` | Concrete Question example dialogue |
+| `examples/example_correction.md` | Correction-handling example dialogue |
+| `adapters/adapter_gpt.md` | GPT-specific adapter notes |
+| `adapters/adapter_local_models.md` | Additional / local LLM platform adapter notes |
 
 ---
 
-## 部署路径汇总
+## Deployment path summary
 
 ```
-本地 / GitHub Repo
+Local / GitHub Repo
        ↓
 prompts/MASTER_INSTRUCTIONS.md
-       ↓ 复制粘贴
+       ↓ copy & paste
 ┌──────────────────────────────────────┐
 │  GPT · Gemini · Claude               │
-│  豆包 · 元宝 · DeepSeek · Kimi · Qwen │
+│  Other / local LLM platforms         │
 └──────────────────────────────────────┘
-       ↓ 测试验证
-docs/GOLDEN_TESTS_PUBLIC.md（10条测试）
-       ↓ 通过后
-上线 / 分享 / 商业部署
+       ↓ test & verify
+docs/GOLDEN_TESTS_PUBLIC.md (10 tests)
+       ↓ once passing
+launch / share / commercial deployment
 ```
 
 ---
 
-## 维护规则
+## Maintenance rules
 
-更新文件时，遵循以下原则：
+When updating files, follow these principles:
 
-1. 核心文件（1-4）改动需要同步更新版本号
-2. 新平台适配写进 `adapters/` 文件夹，不修改核心文件
-3. 新测试写进 `tests/` 文件夹
-4. 个人私有扩展**永远不提交**至本 repo
+1. Changes to the core files (1-4) require a synced version bump
+2. New platform adapters go in the `adapters/` folder and do not modify the core files
+3. New tests go in the `tests/` folder
+4. Personal private extensions are **never committed** to this repo

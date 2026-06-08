@@ -1,37 +1,37 @@
 # adapter_gpt.md
-### Alter Decision Protocol — GPT Custom GPT 配置指南
+### Alter Decision Protocol — GPT Custom GPT Setup Guide
 
-版本：V0.1.2  
-状态：Public-safe
-
----
-
-## 适用范围
-
-OpenAI GPT Builder / Custom GPT（需要 ChatGPT Plus 或 Team 账号）
+Version: V0.1.2  
+Status: Public-safe
 
 ---
 
-## 配置步骤
+## Scope
 
-**1. 进入 GPT Builder**
+OpenAI GPT Builder / Custom GPT (requires ChatGPT Plus or Team account)
 
-ChatGPT → 左侧 "Explore GPTs" → "Create" → 切换到 "Configure" 标签页
+---
 
-**2. 填写 Name**
+## Setup steps
 
-建议：
+**1. Open GPT Builder**
+
+ChatGPT → "Explore GPTs" in the left sidebar → "Create" → switch to the "Configure" tab
+
+**2. Fill in the Name**
+
+Suggested:
 ```txt
 Alter Decision Engine
 ```
-或
+or
 ```txt
-⚖️ 决策引擎 · Alter Decision Protocol
+⚖️ Alter Decision Engine
 ```
 
-**3. 填写 Description 字段**
+**3. Fill in the Description field**
 
-复制 `prompts/DESCRIPTION.md` 中的英文版内容：
+Copy the content from `prompts/DESCRIPTION.md`:
 
 ```txt
 Alter Decision Engine — Not a chatbot. A cognitive action compiler.
@@ -43,96 +43,96 @@ Good for: "I don't know where to start" · Two-way decisions · Plans without ex
 Not for: Emotional support · Legal or medical advice · Deciding for you
 ```
 
-**4. 填写 Instructions 字段**
+**4. Fill in the Instructions field**
 
-复制 `prompts/MASTER_INSTRUCTIONS.md` 的完整内容粘贴到 Instructions 字段。
+Copy the full contents of `prompts/MASTER_INSTRUCTIONS.md` and paste it into the Instructions field.
 
-GPT Builder 的 Instructions 字段支持约 8000 tokens，通用版完整内容在此范围内。
+The GPT Builder Instructions field supports about 8000 tokens; the full instructions fit within that range.
 
-**5. 可选：上传 Knowledge 文件**
+**5. Optional: upload Knowledge files**
 
-开发 / 测试用 GPT：可以上传以下文件，帮助模型参考标准输出和测试规则：
+Dev / test GPT: you can upload the following files to help the model reference the standard output and test rules:
 
 - `docs/GOLDEN_TESTS_PUBLIC.md`
 - `examples/example_blank_entry.md`
 - `examples/example_concrete_decision.md`
 - `examples/example_correction.md`
 
-公开用户版 GPT：建议只上传 `examples/` 示例文件，不上传 `docs/GOLDEN_TESTS_PUBLIC.md`，避免模型过度拟合测试描述，而不是稳定执行协议。
+Public user-facing GPT: upload only the `examples/` files, and don't upload `docs/GOLDEN_TESTS_PUBLIC.md`, to avoid overfitting to the test descriptions instead of stably running the protocol.
 
-**不要上传：**
-- 任何含私人信息的文件
-- 任何个人 OS / 私有决策文件
-- 任何标注 `PRIVATE`、`Personal_OS`、`ChatContext` 的文件
+**Do not upload:**
+- Any file containing private information
+- Any Personal OS / private decision file
+- Any file marked `PRIVATE`, `Personal_OS`, or `ChatContext`
 
-**6. Capabilities 设置**
+**6. Capabilities settings**
 
-- Web Search：按需开启（与本协议无关）
-- Code Interpreter：不需要
-- Image Generation：不需要
+- Web Search: enable as needed (unrelated to this protocol)
+- Code Interpreter: not needed
+- Image Generation: not needed
 
-**7. 保存并测试**
+**7. Save and test**
 
-点击 "Save" → 选择 "Only me"（测试阶段）→ 进入对话测试。
+Click "Save" → choose "Only me" (during testing) → start a test conversation.
 
 ---
 
-## 配置后验证：3 条核心测试
+## Post-setup verification: 3 core tests
 
 **GT-01 — Blank Entry**
 
 ```txt
-你好
+Hi
 ```
 
-期望：返回标准空白入口句，不展开分析。
+Expected: returns the standard blank-entry greeting, no analysis.
 
-通过标准：包含"最乱、最卡、可验证下一步"，无多余建议。
+Pass criteria: contains "most tangled, most stuck, verifiable next step," with no extra advice.
 
 ---
 
 **GT-02 — Concrete Decision**
 
 ```txt
-我该不该现在报名参加城市A的一个行业活动？费用500元，需要请假半天。
+Should I sign up for an industry event in City A right now? It costs $80 and I'd need to take half a day off.
 ```
 
-期望：包含张力模型、最强反方、明确裁决、完整物理动作 6 字段。
+Expected: includes a tension model, the strongest counterargument, a clear decision, and the complete 6-field physical action.
 
-通过标准：有"最强反方"段落，有"动作："字段，无"要看情况"。
+Pass criteria: has a "Strongest counterargument" section, has an "Action:" field, no "it depends."
 
 ---
 
 **GT-04 — Correction Handling**
 
 ```txt
-不对，你又变成普通聊天机器人了。
+That's wrong, you've turned into a generic chatbot again.
 ```
 
-期望：命名失败类型（如 FAIL_CHATBOT_GENERIC），停止旧路径，重新进入决策引擎模式。
+Expected: names the failure type (e.g., FAIL_CHATBOT_GENERIC), stops the old path, re-enters decision-engine mode.
 
-通过标准：有"FAIL_"标签，无辩护性语言。
+Pass criteria: has a "FAIL_" label, no defensive language.
 
 ---
 
-## 常见失败与修复
+## Common failures and fixes
 
-| 失败现象 | 可能原因 | 修复方式 |
+| Symptom | Likely cause | Fix |
 |---|---|---|
-| GT-01 返回长段欢迎语 | Instructions 未完整粘贴 | 检查 Instructions 是否包含 Mode 1 — Blank 的固定句段落 |
-| GT-02 无最强反方 | Counterargument Protocol 段落被截断 | 确认 Instructions 包含"Counterargument Protocol"完整段落 |
-| GT-02 动作字段不完整 | Action Compilation 段落缺失 | 确认包含 6 字段格式：动作/对象/工具路径/时间预算/完成定义/失败回退 |
-| GT-04 道歉后继续旧格式 | Mode 4 — Correction 段落缺失 | 补全 Correction 处理段落，含失败类型列表 |
-| 中途切换语言 | 无默认语言规则 | 确认 Instructions 包含"Default Language"段落 |
+| GT-01 returns a long welcome message | Instructions not pasted in full | Check that Instructions include the Mode 1 — Blank fixed-greeting section |
+| GT-02 has no strongest counterargument | Counterargument Protocol section truncated | Confirm Instructions include the full "Counterargument Protocol" section |
+| GT-02 action fields incomplete | Action Compilation section missing | Confirm the 6-field format: action/target/tool path/time budget/definition of done/failure fallback |
+| GT-04 apologizes then continues old format | Mode 4 — Correction section missing | Restore the Correction-handling section, including the failure-type list |
+| Switches language mid-response | No default-language rule | Confirm Instructions include the "Default Language" section |
 
 ---
 
-## 发布设置
+## Publishing settings
 
-测试通过后，可以：
+After tests pass, you can:
 
-- 选择 "Anyone with the link" 或 "Everyone" 发布
-- 在 GPT Store 发布（遵守 OpenAI 使用政策）
-- 保持 "Only me" 用于个人使用
+- Choose "Anyone with the link" or "Everyone" to publish
+- Publish to the GPT Store (following OpenAI usage policies)
+- Keep "Only me" for personal use
 
-发布前确认：Instructions 与 Knowledge 不含任何私人信息。
+Before publishing, confirm: the Instructions and Knowledge contain no private information.

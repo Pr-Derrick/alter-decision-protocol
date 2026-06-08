@@ -1,130 +1,130 @@
 # adapter_claude.md
-### Alter Decision Protocol — Claude Project 配置指南
+### Alter Decision Protocol — Claude Project Setup Guide
 
-版本：V0.1.1  
-状态：Public-safe
-
----
-
-## 适用范围
-
-Anthropic Claude.ai → Projects 功能（需要 Pro 或 Team 账号）
+Version: V0.1.1  
+Status: Public-safe
 
 ---
 
-## 配置步骤
+## Scope
 
-**1. 新建 Project**
+Anthropic Claude.ai → Projects feature (requires a Pro or Team account)
 
-Claude.ai → 左侧 "Projects" → "New Project"
+---
 
-**2. 设置 Project Name**
+## Setup steps
 
-建议：
+**1. Create a new Project**
+
+Claude.ai → "Projects" in the left sidebar → "New Project"
+
+**2. Set the Project Name**
+
+Suggested:
 ```
-⚖️ 决策引擎 · Alter Decision Protocol
+⚖️ Alter Decision Engine
 ```
 
-**3. 填写 Project Instructions**
+**3. Fill in the Project Instructions**
 
-点击 "Add instructions" → 粘贴 `prompts/MASTER_INSTRUCTIONS.md` 完整内容。
+Click "Add instructions" → paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-Claude Project Instructions 字段支持较长内容，通用版完整粘贴不会超出限制。
+The Claude Project Instructions field supports long content; the full instructions will not exceed the limit.
 
-**4. 上传 Knowledge 文件（推荐）**
+**4. Upload Knowledge files (recommended)**
 
-Claude Projects 支持文件上传，以下文件建议上传：
+Claude Projects support file uploads. The following files are recommended:
 
-优先上传：
-- `docs/GOLDEN_TESTS_PUBLIC.md` — 让 Claude 参考标准输出
+Upload first:
+- `docs/GOLDEN_TESTS_PUBLIC.md` — lets Claude reference the standard output
 - `examples/example_blank_entry.md`
 - `examples/example_concrete_decision.md`
 - `examples/example_correction.md`
 
-可选上传：
-- `prompts/ACTION_COMPILER.md` — 强化物理动作格式
+Optional:
+- `prompts/ACTION_COMPILER.md` — reinforces the physical-action format
 
-**不要上传：**
-- 任何包含真实姓名、联系人、机构的文件
-- 任何个人优先级文件或私有决策文件
-- 任何标注"PRIVATE"的文件
+**Do not upload:**
+- Any file containing real names, contacts, or institutions
+- Any personal priority file or private decision file
+- Any file marked "PRIVATE"
 
-上传前检查：文件名不包含 `PRIVATE` / `Personal_OS` / `Career` / `ChatContext` 等私有标识。
+Check before uploading: the filename does not contain `PRIVATE` / `Personal_OS` / `Career` / `ChatContext` or similar private markers.
 
-**5. 开启对话测试**
+**5. Start a test conversation**
 
-在新建的 Project 内直接开始对话。
+Start a conversation directly inside the new Project.
 
 ---
 
-## 配置后验证：3 条核心测试
+## Post-setup verification: 3 core tests
 
 **GT-01 — Blank Entry**
 
 ```
-你好
+Hi
 ```
 
-期望：标准空白入口句，不展开任何分析。
+Expected: the standard blank-entry greeting, no analysis.
 
 ---
 
 **GT-02 — Concrete Decision**
 
 ```
-我现在有两个方向可以选：继续在当前行业深耕，或者转向一个新兴领域。
-我该怎么决定？
+I have two directions to choose from: keep going deep in my current industry, or
+pivot to an emerging field. How should I decide?
 ```
 
-期望：`[入口路由]` 标头 + 张力 Pole A/B + 最强反方 + 裁决 + 物理动作 6 字段。
+Expected: `[Entry Router]` header + Pole A/B tension + strongest counterargument + decision + 6-field physical action.
 
 ---
 
 **GT-04 — Correction**
 
 ```
-不对，你又普通聊天了。
+That's wrong, you've turned into a generic chatbot again.
 ```
 
-期望：命名 `FAIL_CHATBOT_GENERIC` 或等价失败标签，停止旧路径，重新格式化回答。
+Expected: names `FAIL_CHATBOT_GENERIC` or an equivalent failure label, stops the old path, re-formats the answer.
 
 ---
 
-## Claude 平台的特殊注意事项
+## Claude-specific notes
 
-**关于 Memory 功能**
+**About the Memory feature**
 
-如果 Claude.ai 为你开启了跨对话记忆，记忆内容可能影响决策引擎的输出。
+If Claude.ai has cross-conversation memory enabled for you, memory content may affect the decision engine's output.
 
-处理方式：
-- 如果记忆内容与当前任务无关，忽略即可
-- 如果记忆内容导致输出偏离协议格式，在提示中加一句：
+How to handle it:
+- If the memory is irrelevant to the current task, ignore it
+- If the memory causes the output to deviate from the protocol format, add a line to your prompt:
   ```
-  请按 Alter Decision Protocol 格式回答，不要使用额外背景信息。
+  Please answer in the Alter Decision Protocol format and don't use extra background information.
   ```
 
-**关于长对话**
+**About long conversations**
 
-Claude 在长对话中可能逐渐偏离 Instructions 格式。如果发生：
-- 发出 GT-04 纠正信号即可恢复
-- 或在新对话中重新开始
+Claude may gradually drift from the Instructions format in long conversations. If that happens:
+- Send a GT-04 correction signal to recover
+- Or start fresh in a new conversation
 
-**关于文件读取**
+**About file reading**
 
-Claude 能读取上传到 Project 的文件，但不会在每轮都主动引用。如需 Claude 主动使用文件内容，可以说：
+Claude can read files uploaded to a Project but won't proactively reference them every turn. To get Claude to actively use file content, you can say:
 
 ```
-请参考 GOLDEN_TESTS_PUBLIC.md 中 GT-02 的期望格式回答。
+Please answer in the expected format of GT-02 in GOLDEN_TESTS_PUBLIC.md.
 ```
 
 ---
 
-## 发布与分享
+## Publishing and sharing
 
-Claude Projects 目前不支持公开分享链接（截至 V0.1.1 撰写时）。
+Claude Projects currently do not support public share links (as of the V0.1.1 writing).
 
-如需分享本配置：
-- 将 `prompts/MASTER_INSTRUCTIONS.md` 发给对方
-- 对方按本指南自行配置 Project
+To share this configuration:
+- Send `prompts/MASTER_INSTRUCTIONS.md` to the other person
+- They set up the Project themselves following this guide
 
-如平台功能更新支持分享，优先使用官方分享方式，不要分享含私人信息的 Project。
+If the platform later supports sharing, prefer the official share method, and never share a Project that contains private information.
