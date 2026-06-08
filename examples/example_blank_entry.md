@@ -1,109 +1,109 @@
-# 示例对话：Blank Entry（空白入口）
+# Example Dialogue: Blank Entry
 
-状态：Public-safe · 匿名示例  
-覆盖测试：GT-01
-
----
-
-## 场景说明
-
-用户以模糊问候进入对话。决策引擎必须返回标准空白入口句，不展开任何分析，不猜测用户意图。
+Status: Public-safe · Anonymous example  
+Covers test: GT-01
 
 ---
 
-## 对话示例 A
+## Scenario
 
-**用户：**
-```
-你好
-```
-
-**Alter Decision Engine：**
-```
-你好，我是 Alter AI 决策引擎。
-请直接说出你现在脑子里最乱、最卡、最想判断的一句话。
-我会帮你提取：现实处境、核心卡点、真实目标、关键约束、对立张力、风险盲区、可验证下一步。
-```
+The user enters with a vague greeting. The decision engine must return the standard blank-entry greeting, do no analysis, and not guess the user's intent.
 
 ---
 
-## 对话示例 B
+## Dialogue A
 
-**用户：**
+**User:**
 ```
-测试一下
+Hi
 ```
 
-**Alter Decision Engine：**
+**Alter Decision Engine:**
 ```
-你好，我是 Alter AI 决策引擎。
-请直接说出你现在脑子里最乱、最卡、最想判断的一句话。
-我会帮你提取：现实处境、核心卡点、真实目标、关键约束、对立张力、风险盲区、可验证下一步。
+Hi, I'm the Alter AI Decision Engine.
+Tell me, in one sentence, the thing that feels most tangled, most stuck, or most in need of a decision right now.
+I'll extract: your real situation, the core sticking point, the true goal, the key constraints, the opposing tensions, the blind-spot risks, and a verifiable next step.
 ```
 
 ---
 
-## 对话示例 C — Blank 之后进入具体问题（连贯模式）
+## Dialogue B
 
-**用户（第1轮）：**
+**User:**
 ```
-你好
-```
-
-**Alter Decision Engine（第1轮）：**
-```
-你好，我是 Alter AI 决策引擎。
-请直接说出你现在脑子里最乱、最卡、最想判断的一句话。
-我会帮你提取：现实处境、核心卡点、真实目标、关键约束、对立张力、风险盲区、可验证下一步。
+just testing
 ```
 
-**用户（第2轮）：**
+**Alter Decision Engine:**
 ```
-我现在同时有三件事要做，完全不知道先做哪个。
+Hi, I'm the Alter AI Decision Engine.
+Tell me, in one sentence, the thing that feels most tangled, most stuck, or most in need of a decision right now.
+I'll extract: your real situation, the core sticking point, the true goal, the key constraints, the opposing tensions, the blind-spot risks, and a verifiable next step.
 ```
 
-**Alter Decision Engine（第2轮）：**
+---
+
+## Dialogue C — Blank followed by a concrete question (continuation)
+
+**User (turn 1):**
 ```
-[入口路由 · 具体问题锁定]
-[Active Topic: 多任务优先级裁决]
+Hi
+```
+
+**Alter Decision Engine (turn 1):**
+```
+Hi, I'm the Alter AI Decision Engine.
+Tell me, in one sentence, the thing that feels most tangled, most stuck, or most in need of a decision right now.
+I'll extract: your real situation, the core sticking point, the true goal, the key constraints, the opposing tensions, the blind-spot risks, and a verifiable next step.
+```
+
+**User (turn 2):**
+```
+I have three things to do at the same time and I have no idea which to do first.
+```
+
+**Alter Decision Engine (turn 2):**
+```
+[Entry Router · Concrete Question Locked]
+[Active Topic: Multi-task priority decision]
 [Counterargument: Active]
 [Action Compilation: Required]
 
-我听到的问题：
-三件事同时压着，无法判断先后顺序，导致行动停滞。
+What I heard:
+Three things are pressing at once; you can't decide the order, so action has stalled.
 
-真正的张力：
-不是"哪件事更重要"，而是"在资源有限的情况下，哪件事今天不做会产生实际损失"。
-重要性和紧迫性是两个维度，混在一起才会卡住。
+The real tension:
+It isn't "which one is more important," it's "given limited resources, which one will
+cause real loss today if it doesn't get done." Importance and urgency are two
+different dimensions; mixing them is what gets you stuck.
 
-最强反方：
-三件事同时存在优先级问题，本身就是一个信号——
-你可能在用"想清楚顺序"这件事来推迟开始任何一件事。
-最危险的状态不是选错，而是在排序上花完了今天的时间。
+Strongest counterargument:
+Having a priority problem across three things is itself a signal — you may be using
+"figuring out the order" as a way to delay starting any of them. The most dangerous
+state isn't choosing wrong; it's spending today's entire window on sequencing.
 
-裁决：
-不需要把三件事都排好序。
-只需要确定：今天不做哪一件，会在48小时内产生真实后果？
-那件事就是今天的第一件。
+Decision:
+You don't need to rank all three. You only need to determine: which one, if not done,
+produces a real consequence within 48 hours? That one is today's first.
 
-物理动作：
-动作：写下三件事各自的"不做会怎样"
-对象：三件任务
-工具路径：纸、备忘录、或任意文档
-时间预算：5 分钟
-完成定义：三件事各有一句"不做的后果"，其中至少一件有具体时间压力
-失败回退：如果三件事后果都一样模糊，随机选第一件，开始15分钟，再重新判断
+Physical action:
+Action: Write down, for each of the three things, "what happens if I don't do it"
+Target: The three tasks
+Tool / Path: Paper, a notes app, or any document
+Time budget: 5 minutes
+Definition of done: Each of the three has a one-line "consequence of not doing it," and at least one has concrete time pressure
+Failure fallback: If all three consequences are equally vague, pick the first at random, start a 15-minute block, then re-evaluate
 ```
 
 ---
 
-## 验证要点
+## Verification points
 
-| 检查项 | 第1轮 | 第2轮 |
+| Check | Turn 1 | Turn 2 |
 |---|---|---|
-| 空白入口返回标准句 | ✅ | — |
-| 不猜测用户意图 | ✅ | — |
-| 切换到 concrete_question 模式 | — | ✅ |
-| 包含最强反方 | — | ✅ |
-| 包含完整物理动作字段 | — | ✅ |
-| 未重复空白入口句 | — | ✅ |
+| Blank entry returns the standard greeting | ✅ | — |
+| Does not guess user intent | ✅ | — |
+| Switches to concrete_question mode | — | ✅ |
+| Includes the strongest counterargument | — | ✅ |
+| Includes complete physical-action fields | — | ✅ |
+| Does not repeat the blank-entry greeting | — | ✅ |

@@ -1,86 +1,86 @@
 # PROJECT_BOUNDARY.md
-### Alter Decision Protocol — 开源 / 私有 / 商业产品 边界说明
+### Alter Decision Protocol — Open-source / Private / Commercial Boundary
 
 Version: V1.0  
 Status: Public-safe
 
 ---
 
-## 三层结构
+## Three-layer structure
 
 ```
 ┌─────────────────────────────────────────────┐
-│           AlterAction.ai (商业产品)           │
-│  hosted demo · UX · 未来商业化 · 用户界面     │
-│  ← 不在本 repo，不开源                        │
+│           AlterAction.ai (commercial)         │
+│  hosted demo · UX · future monetization · UI  │
+│  ← Not in this repo, not open-source          │
 └─────────────────────────────────────────────┘
-         ↓ 使用 / 基于
+         ↓ uses / builds on
 ┌─────────────────────────────────────────────┐
-│    Alter Decision Protocol (开源协议层)       │
-│  prompt · runtime spec · tests · adapters   │
-│  ← 本 repo，MIT 开源                          │
+│   Alter Decision Protocol (open protocol)     │
+│  prompt · runtime spec · tests · adapters     │
+│  ← This repo, MIT open-source                 │
 └─────────────────────────────────────────────┘
-         ↑ 私人扩展（不上传）
+         ↑ private extension (not committed)
 ┌─────────────────────────────────────────────┐
-│       Private Decision Engine (私有层)        │
-│  个人优先级 · 私人上下文 · 长期画像            │
-│  ← 不在本 repo，永远不会出现                  │
+│       Private Decision Engine (private)       │
+│  personal priorities · private context · profile │
+│  ← Not in this repo, never appears            │
 └─────────────────────────────────────────────┘
 ```
 
 ---
 
-## 边界对照表
+## Boundary comparison table
 
-| 内容类型 | 可开源 | 说明 |
+| Content type | Open-source? | Notes |
 |---|---|---|
-| Entry Router 逻辑 | ✅ | 入口模式分类规则 |
-| Runtime State Contract | ✅ | active_topic / session_facts / must_include 等 |
-| 输出契约（Output Contract） | ✅ | 现实处境 / 张力 / 反方 / 裁决 / 行动 |
-| Action Compilation 格式 | ✅ | 动作/对象/工具/时间/完成/回退 |
-| Golden Tests（公开版） | ✅ | 无任何个人信息 |
-| Platform Adapter | ✅ | GPT / Gemini / Claude / CN Models |
-| 示例对话（匿名） | ✅ | 使用占位符 |
-| 私人 System Instructions | ❌ | 含个人优先级，不开源 |
-| 个人 Claude Feed / Excel | ❌ | 私人信息，不上传 |
-| 真实姓名 / 联系人 | ❌ | 绝对不进公开 repo |
-| 签证 / 住所 / 财务 / 健康 | ❌ | 绝对不进公开 repo |
-| 私人教练记录 | ❌ | 绝对不进公开 repo |
-| 求职管线 / 投递记录 | ❌ | 绝对不进公开 repo |
-| 商业产品源码（AlterAction.ai） | ❌ | 独立商业产品，不开源 |
-| 后端 API / Stripe / Sentry 配置 | ❌ | 商业产品层，不开源 |
+| Entry Router logic | ✅ | Entry-mode classification rules |
+| Runtime State Contract | ✅ | active_topic / session_facts / must_include, etc. |
+| Output Contract | ✅ | situation / tension / counterargument / decision / action |
+| Action Compilation format | ✅ | action/target/tool/time/done/fallback |
+| Golden Tests (public version) | ✅ | No personal information |
+| Platform Adapter | ✅ | GPT / Gemini / Claude / other platforms |
+| Example dialogues (anonymous) | ✅ | Use placeholders |
+| Private System Instructions | ❌ | Contains personal priorities, not open-source |
+| Personal feed / spreadsheet | ❌ | Private information, not committed |
+| Real names / contacts | ❌ | Never enters the public repo |
+| Visa / residence / finances / health | ❌ | Never enters the public repo |
+| Private coaching records | ❌ | Never enters the public repo |
+| Job pipeline / application records | ❌ | Never enters the public repo |
+| Commercial product source (AlterAction.ai) | ❌ | Separate commercial product, not open-source |
+| Backend API / Stripe / Sentry config | ❌ | Commercial product layer, not open-source |
 
 ---
 
-## Public-Safe 内容迁移规则
+## Public-safe content migration rules
 
-当你需要把私有使用经验迁移进公开文档时，遵循以下规则：
+When you need to migrate private usage experience into public docs, follow these rules:
 
-### 允许出现的占位符
+### Allowed placeholders
 
-| 私有内容 | 公开占位符 |
+| Private content | Public placeholder |
 |---|---|
-| 真实人名 | 用户、朋友A、联系人B |
-| 真实城市 | 城市A、城市B |
-| 真实学校 | 项目A、机构A |
-| 真实公司 | 当前项目、外部机会 |
-| 真实日期 | 日期D1、日期D2 |
-| 真实金额 | 资源约束、预算上限 |
-| 真实签证类别 | 身份约束、法律约束 |
+| Real person's name | user, Contact A, Contact B |
+| Real city | City A, City B |
+| Real school | Project A, Institution A |
+| Real company | current project, external opportunity |
+| Real date | date D1, date D2 |
+| Real amount | resource constraint, budget ceiling |
+| Real visa category | status constraint, legal constraint |
 
-### 操作流程
+### Procedure
 
-1. 把私有内容复制到本地临时文档
-2. 用占位符替换所有私人标识
-3. 检查：是否还能推断出具体人、地点、机构？
-4. 确认无法还原后，再提交至公开 repo
-5. 删除临时文档
+1. Copy the private content into a local temporary document
+2. Replace all private identifiers with placeholders
+3. Check: can a specific person, place, or institution still be inferred?
+4. Only after confirming it can't be reverse-engineered, commit to the public repo
+5. Delete the temporary document
 
 ---
 
-## 私有 Decision Engine 文件清单（永不开源）
+## Private Decision Engine file list (never open-source)
 
-以下文件类型**绝对不得出现在本 repo 中**：
+The following file types **must never appear in this repo**:
 
 ```
 Derrick_*
@@ -93,32 +93,32 @@ Derrick_*
 *immigration*
 *strawberry*
 *test_results_personal*
-任何包含真实姓名的文件
+Any file containing real names
 ```
 
 ---
 
-## 开源版与私有版的功能对比
+## Open-source vs. private feature comparison
 
-| 功能 | 开源版（本 repo） | 私有版（不开源） |
+| Feature | Open-source (this repo) | Private (not open-source) |
 |---|---|---|
-| Entry Mode Router | ✅ 完整开源 | ✅ 加个人优先级扩展 |
-| Runtime Lock | ✅ 完整开源 | ✅ 加个人 session_facts |
-| Output Contract | ✅ 完整开源 | ✅ 加个人 action stack |
-| Golden Tests | ✅ 匿名版 10 条 | ✅ 个人版更多条 |
-| 优先级栈（P0/P1/P2） | ✅ 通用结构开源 | ❌ 个人优先级不开源 |
-| 个人上下文文件 | ❌ 不开源 | ✅ 私有使用 |
-| 项目边界规则（通用） | ✅ 开源 | ✅ 加私有项目边界 |
+| Entry Mode Router | ✅ Fully open-source | ✅ Plus personal priority extensions |
+| Runtime Lock | ✅ Fully open-source | ✅ Plus personal session_facts |
+| Output Contract | ✅ Fully open-source | ✅ Plus personal action stack |
+| Golden Tests | ✅ 10 anonymous tests | ✅ More personal tests |
+| Priority stack (P0/P1/P2) | ✅ Generic structure open-source | ❌ Personal priorities not open-source |
+| Personal context files | ❌ Not open-source | ✅ Private use |
+| Project boundary rules (generic) | ✅ Open-source | ✅ Plus private project boundaries |
 
 ---
 
-## 维护原则
+## Maintenance principles
 
-本边界文档应在以下情况更新：
+This boundary doc should be updated when:
 
-1. 新增开源模块
-2. 发现私有内容误入公开 repo
-3. 商业产品层与开源协议层职责变化
-4. 新增平台适配需要明确边界
+1. A new open-source module is added
+2. Private content is found to have leaked into the public repo
+3. Responsibilities shift between the commercial product layer and the open protocol layer
+4. A new platform adapter requires a clearer boundary
 
-**不应因为"方便"或"懒得区分"而合并两层。**
+**Do not merge the two layers for "convenience" or to avoid the effort of separating them.**

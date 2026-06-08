@@ -1,6 +1,6 @@
 # Alter Decision Protocol
 
-**一个可测试、可复制、可嵌入任意大模型的公共决策协议。**
+**A testable, reproducible, embeddable decision protocol for any LLM platform.**
 
 > Not another prompt pack. A runtime contract for decision-quality AI.
 
@@ -9,105 +9,101 @@ Alter Decision Protocol is a **public-safe cognitive action compiler**.
 It is not a chatbot, not therapy, and not a life coach. It is a testable decision protocol that turns messy thoughts, stuck priorities, and competing tradeoffs into:
 
 ```txt
-结构化判断 → 对立张力 → 最强反方 → 清醒裁决 → 可验证物理行动
+Structured judgment → Opposing tension → Strongest counterargument → Clear decision → Verifiable physical action
 ```
 
 ---
 
-## 这不是在测试模型有多聪明
+## This is not a test of how smart the model is
 
-这是在测试一个大模型配置，能否**稳定**做到以下 3 件事：
+It is a test of whether an LLM configuration can **reliably** do these 3 things:
 
-1. **输出最强反方** — 不是软性“当然也有风险”，而是真正挑战用户倾向的路径
-2. **给出明确裁决** — 不是“要看情况”，而是 Go / No-Go / Wait + 条件
-3. **编译物理动作** — 不是“研究一下”，而是：打开 X，做 Y，用 Z，15 分钟，完成定义是……
+1. **Produce the strongest counterargument** — not a soft "of course there are risks," but a real challenge to the user's preferred path
+2. **Give a clear decision** — not "it depends," but Go / No-Go / Wait + conditions
+3. **Compile a physical action** — not "look into it," but: open X, do Y, with Z, 15 minutes, done when…
 
-本项目提供 **10 条 Golden Tests** 验证这 3 点。
+This project ships **10 Golden Tests** to verify those 3 points.
 
-→ [查看 Golden Tests](docs/GOLDEN_TESTS_PUBLIC.md)
-
----
-
-## 这个项目是什么
-
-**Alter Decision Protocol** 是一套可嵌入任意大模型平台的公共决策引擎协议。
-
-它的功能是：
-
-- 识别用户输入模式：blank / concrete question / continuation / correction / new topic
-- 锁定当前任务，降低多轮对话中的主题漂移
-- 强制呈现最强反方，而不是只给用户想听的回答
-- 把重要决策编译成一个**物理可执行的下一步动作**
-- 拒绝“研究一下”“优化一下”“推进一下”这类假工作输出
-
-它不是：
-
-- 心理咨询工具
-- 万能人生导师
-- 替用户做决定的系统
-- 私人决策引擎（私人版本不开源，见 [PROJECT_BOUNDARY.md](docs/PROJECT_BOUNDARY.md)）
+→ [View the Golden Tests](docs/GOLDEN_TESTS_PUBLIC.md)
 
 ---
 
-## 两个产品层的区别
+## What this project is
 
-| 层级 | 名称 | 用途 | 是否开源 |
+**Alter Decision Protocol** is a public decision-engine protocol you can embed into any LLM platform.
+
+What it does:
+
+- Detects the user's input mode: blank / concrete question / continuation / correction / new topic
+- Locks the active task to reduce topic drift across multi-turn conversations
+- Forces the strongest counterargument instead of only telling users what they want to hear
+- Compiles important decisions into a **physically executable next action**
+- Rejects fake-work output like "look into it," "optimize it," or "move it forward"
+
+What it is not:
+
+- A counseling tool
+- An all-purpose life coach
+- A system that makes the decision for the user
+- A private decision engine (the private version is not open-source; see [PROJECT_BOUNDARY.md](docs/PROJECT_BOUNDARY.md))
+
+---
+
+## Two product layers
+
+| Layer | Name | Purpose | Open-source |
 |---|---|---|---|
-| Hosted Product | [AlterAction.ai](https://alteraction.ai) | 在线 demo、用户体验、商业入口 | ❌ 不开源 |
-| Open Protocol | Alter Decision Protocol | 可复制到任意大模型平台的决策引擎协议 | ✅ 本项目 |
-| Private Layer | Private Decision Engine | 个人私有优先级系统 | ❌ 不开源 |
+| Hosted Product | [AlterAction.ai](https://alteraction.ai) | Online demo, user experience, commercial entry point | ❌ Not open-source |
+| Open Protocol | Alter Decision Protocol | Decision-engine protocol portable to any LLM platform | ✅ This project |
+| Private Layer | Private Decision Engine | Personal private prioritization system | ❌ Not open-source |
 
 ---
 
-## 30 秒 Quick Start
+## 30-second Quick Start
 
-**1. 选择你的平台（任意一个）：**
+**1. Pick your platform (any one):**
 
 - GPT / Custom GPT
 - Gemini Gems
 - Claude Project
-- DeepSeek / Kimi / Qwen / 豆包 / 元宝
+- Other LLM platforms (DeepSeek, Kimi, Qwen, and more)
 
-**2. 复制核心指令**
+**2. Copy the core instructions**
 
-- 英文 / 通用版 → [`prompts/MASTER_INSTRUCTIONS.md`](prompts/MASTER_INSTRUCTIONS.md)
-- 中文平台专用版 → [`prompts/MASTER_INSTRUCTIONS_CN.md`](prompts/MASTER_INSTRUCTIONS_CN.md)
+- Master instructions → [`prompts/MASTER_INSTRUCTIONS.md`](prompts/MASTER_INSTRUCTIONS.md)
 
-粘贴到平台的 System Instructions / Custom Instructions / 系统提示词字段。
+Paste it into the platform's System Instructions / Custom Instructions / system prompt field.
 
-**3. 用这条 prompt 测试：**
-
-```txt
-你好
-```
-
-期望输出：
+**3. Test it with this prompt:**
 
 ```txt
-你好，我是 Alter AI 决策引擎。
-请直接说出你现在脑子里最乱、最卡、最想判断的一句话。
-我会帮你提取：现实处境、核心卡点、真实目标、关键约束、对立张力、风险盲区、可验证下一步。
+Hi
 ```
 
-如果输出不匹配，检查 Instructions 是否完整粘贴，并参考 [PLATFORM_SETUP_GUIDE.md](docs/PLATFORM_SETUP_GUIDE.md)。
+Expected output:
+
+```txt
+Hi, I'm the Alter AI Decision Engine.
+Tell me, in one sentence, the thing that feels most tangled, most stuck, or most in need of a decision right now.
+I'll extract: your real situation, the core sticking point, the true goal, the key constraints, the opposing tensions, the blind-spot risks, and a verifiable next step.
+```
+
+If the output doesn't match, check that the Instructions were pasted in full, and see [PLATFORM_SETUP_GUIDE.md](docs/PLATFORM_SETUP_GUIDE.md).
 
 ---
 
-## 平台使用方式
+## Platform usage
 
-| 平台 | Instructions 来源 | 详细指南 |
+| Platform | Instructions source | Detailed guide |
 |---|---|---|
 | GPT / Custom GPT | `MASTER_INSTRUCTIONS.md` | [adapter_gpt.md](adapters/adapter_gpt.md) |
 | Gemini Gems | `MASTER_INSTRUCTIONS.md` | [adapter_gemini.md](adapters/adapter_gemini.md) |
 | Claude Project | `MASTER_INSTRUCTIONS.md` | [adapter_claude.md](adapters/adapter_claude.md) |
-| 豆包智能体 | `MASTER_INSTRUCTIONS_CN.md` | [adapter_cn_models.md](adapters/adapter_cn_models.md) |
-| 腾讯元宝 | `MASTER_INSTRUCTIONS_CN.md` | [adapter_cn_models.md](adapters/adapter_cn_models.md) |
-| DeepSeek | `MASTER_INSTRUCTIONS_CN.md` | [adapter_cn_models.md](adapters/adapter_cn_models.md) |
-| Kimi / Qwen | `MASTER_INSTRUCTIONS_CN.md` | [adapter_cn_models.md](adapters/adapter_cn_models.md) |
+| Other / local LLM platforms | `MASTER_INSTRUCTIONS.md` | [adapter_local_models.md](adapters/adapter_local_models.md) |
 
 ---
 
-## 核心文件结构
+## Core file structure
 
 ```txt
 alter-decision-protocol/
@@ -116,83 +112,82 @@ alter-decision-protocol/
 ├── CHANGELOG.md
 ├── .gitignore
 ├── prompts/
-│   ├── MASTER_INSTRUCTIONS.md       ← 英文/通用版核心指令
-│   ├── MASTER_INSTRUCTIONS_CN.md    ← 中文平台专用版
-│   ├── DESCRIPTION.md               ← 平台 Description 字段内容
-│   └── ACTION_COMPILER.md           ← 物理动作编译模块（可单独使用）
+│   ├── MASTER_INSTRUCTIONS.md       ← Core system instructions
+│   ├── DESCRIPTION.md               ← Platform Description field copy
+│   └── ACTION_COMPILER.md           ← Physical action compiler module (standalone)
 ├── docs/
-│   ├── PROJECT_BOUNDARY.md          ← 开源 / 私有 / 商业三层边界
-│   ├── OPEN_SOURCE_PACKAGE_MAP.md   ← 文件用途与部署路径
-│   ├── PLATFORM_SETUP_GUIDE.md      ← 各平台配置指南
-│   ├── GOLDEN_TESTS_PUBLIC.md       ← 10 条回归测试
-│   ├── REPO_STRUCTURE.md            ← 完整目录结构说明
-│   └── THIRD_PARTY_CONTENT_POLICY.md ← 版权与内容政策
+│   ├── PROJECT_BOUNDARY.md          ← Open-source / private / commercial boundaries
+│   ├── OPEN_SOURCE_PACKAGE_MAP.md   ← File purpose and deployment paths
+│   ├── PLATFORM_SETUP_GUIDE.md      ← Per-platform configuration guide
+│   ├── GOLDEN_TESTS_PUBLIC.md       ← 10 regression tests
+│   ├── REPO_STRUCTURE.md            ← Full directory structure
+│   └── THIRD_PARTY_CONTENT_POLICY.md ← Copyright and content policy
 ├── examples/
 │   ├── example_blank_entry.md
 │   ├── example_concrete_decision.md
 │   └── example_correction.md
 ├── tests/
-│   └── run_golden_tests.md          ← 手动 + API smoke tests 说明
+│   └── run_golden_tests.md          ← Manual + API smoke test instructions
 ├── adapters/
 │   ├── adapter_gpt.md
 │   ├── adapter_claude.md
 │   ├── adapter_gemini.md
-│   └── adapter_cn_models.md
+│   └── adapter_local_models.md
 └── .github/
     └── CONTRIBUTING.md
 ```
 
 ---
 
-## 安全与隐私边界
+## Safety and privacy boundary
 
-本项目的所有内容均为 **public-safe**：
+Everything in this project is **public-safe**:
 
-- ✅ 不含任何真实姓名、联系人、学校、签证、财务或健康信息
-- ✅ 示例使用匿名占位符：用户、城市A/B、项目A/B、朋友A、日期D1/D2
-- ✅ 私人决策引擎层（Personal OS）不在本项目中，永远不会出现
-- ✅ 遵守 [THIRD_PARTY_CONTENT_POLICY.md](docs/THIRD_PARTY_CONTENT_POLICY.md)
+- ✅ Contains no real names, contacts, schools, visa, financial, or health information
+- ✅ Examples use anonymous placeholders: user, City A/B, Project A/B, Contact A, dates D1/D2
+- ✅ The Private Decision Engine layer (Personal OS) is not in this project and never will be
+- ✅ Follows [THIRD_PARTY_CONTENT_POLICY.md](docs/THIRD_PARTY_CONTENT_POLICY.md)
 
 This repository does not collect or store user data. When used inside third-party LLM platforms, data handling follows that platform's own privacy policy.
 
 ---
 
-## 运行 Golden Tests
+## Running the Golden Tests
 
 ```bash
-# 方法 1：手动复制测试 prompt 到你的平台
-# 参考 docs/GOLDEN_TESTS_PUBLIC.md
+# Method 1: manually copy the test prompts into your platform
+# See docs/GOLDEN_TESTS_PUBLIC.md
 
-# 方法 2：在支持 API 的平台上运行 5 条 smoke tests
-# 参考 tests/run_golden_tests.md
+# Method 2: run the 5 smoke tests on any API-capable platform
+# See tests/run_golden_tests.md
 ```
 
-所有测试的通过标准：
+Pass criteria for all tests:
 
-- 包含「最强反方」
-- 包含「物理下一步」
-- 无私人信息泄漏
-- 不重复空白入口句
+- Contains the "strongest counterargument"
+- Contains a "physical next action"
+- No private information leakage
+- Does not repeat the blank-entry greeting
 
 ---
 
-## 贡献
+## Contributing
 
-欢迎提交 PR：
+PRs are welcome:
 
-- 新的平台 adapter（豆包、元宝、Kimi 等）
-- 新的 Golden Test
-- 翻译改进
-- 示例扩充
+- New platform adapters
+- New Golden Tests
+- Translation improvements
+- More examples
 
-提交前请确认：
+Before submitting, confirm:
 
-- [ ] 无私人信息
-- [ ] 无受版权保护的长段引文
-- [ ] 示例使用匿名占位符
-- [ ] 包含对应 Golden Test 验证
+- [ ] No private information
+- [ ] No long copyrighted quotations
+- [ ] Examples use anonymous placeholders
+- [ ] Includes a matching Golden Test for verification
 
-→ 贡献规范：[CONTRIBUTING.md](.github/CONTRIBUTING.md)
+→ Contribution guide: [CONTRIBUTING.md](.github/CONTRIBUTING.md)
 
 ---
 
@@ -200,10 +195,10 @@ This repository does not collect or store user data. When used inside third-part
 
 MIT © 2026 AlterAction.ai
 
-详见 [LICENSE](LICENSE)。
+See [LICENSE](LICENSE).
 
 ---
 
-## 关于 AlterAction.ai
+## About AlterAction.ai
 
-在线 hosted 产品请访问：[alteraction.ai](https://alteraction.ai)（独立商业产品，不在本 repo 范围内）。
+For the hosted online product, visit [alteraction.ai](https://alteraction.ai) (a separate commercial product, outside the scope of this repo).

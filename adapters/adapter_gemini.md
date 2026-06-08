@@ -1,145 +1,145 @@
 # adapter_gemini.md
-### Alter Decision Protocol — Gemini Gems 配置指南
+### Alter Decision Protocol — Gemini Gems Setup Guide
 
-版本：V0.1.1  
-状态：Public-safe
-
----
-
-## 适用范围
-
-Google Gemini → Gems 功能（需要 Google One AI Premium 或 Workspace 账号）
+Version: V0.1.1  
+Status: Public-safe
 
 ---
 
-## 配置步骤
+## Scope
 
-**1. 进入 Gems**
+Google Gemini → Gems feature (requires Google One AI Premium or a Workspace account)
 
-gemini.google.com → 左侧 "Gems" → "New Gem"
+---
 
-**2. 填写 Gem Name**
+## Setup steps
 
-建议：
+**1. Open Gems**
+
+gemini.google.com → "Gems" in the left sidebar → "New Gem"
+
+**2. Fill in the Gem Name**
+
+Suggested:
 ```
 Alter Decision Engine
 ```
 
-**3. 填写 Instructions 字段**
+**3. Fill in the Instructions field**
 
-优先尝试：粘贴 `prompts/MASTER_INSTRUCTIONS.md` 完整内容。
+Try first: paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-Gemini Gems 的 Instructions 字段字数限制约 10,000 字符。如果完整内容超出，按以下顺序删减，**保留优先级从高到低**：
+The Gemini Gems Instructions field has a limit of roughly 10,000 characters. If the full content exceeds it, trim in the following order, **highest priority kept first**:
 
 ```
-保留顺序（不能删）：
-1. Identity 段落（前 4 行）
-2. Entry Mode Router（5 种模式完整规则）
-3. Output Contract（7 字段标题）
-4. Action Compilation Format（6 字段格式 + 禁用动词列表）
+Keep order (do not delete):
+1. Identity section (first 4 lines)
+2. Entry Mode Router (all 5 modes, complete rules)
+3. Output Contract (7 field titles)
+4. Action Compilation Format (6-field format + invalid-verb list)
 5. Counterargument Protocol
 
-可以删减：
-6. Tension Modeling（简化为一句话）
-7. Anti-fake-work Rules（保留前 4 条）
-8. Session State（可删）
-9. Output Length Control（可删）
-10. "What This System Is Not"（可删）
+Can be trimmed:
+6. Tension Modeling (reduce to one line)
+7. Anti-fake-work Rules (keep the first 4)
+8. Session State (can delete)
+9. Output Length Control (can delete)
+10. "What This System Is Not" (can delete)
 ```
 
-**4. 文件上传**
+**4. File uploads**
 
-Gemini Gems 的文件上传功能有限，且不稳定。
+Gemini Gems' file upload is limited and unstable.
 
-**建议：不依赖文件上传。** 将关键内容嵌入 Instructions 字段本身。
+**Recommendation: don't rely on file uploads.** Embed the key content into the Instructions field itself.
 
-如果你的 Gem 版本支持文件，可选上传：
+If your Gem version supports files, you may optionally upload:
 - `docs/GOLDEN_TESTS_PUBLIC.md`
 
-**5. 保存并测试**
+**5. Save and test**
 
-点击 "Save" → 在 Gem 对话中测试。
+Click "Save" → test in the Gem conversation.
 
 ---
 
-## 配置后验证：3 条核心测试
+## Post-setup verification: 3 core tests
 
 **GT-01 — Blank Entry**
 
 ```
-你好
+Hi
 ```
 
-期望：标准空白入口句。
+Expected: the standard blank-entry greeting.
 
-Gemini 常见问题：返回功能介绍列表而非标准入口句。如发生，检查 Mode 1 — Blank 固定句段落是否完整。
+Common Gemini issue: returns a feature-list intro instead of the standard greeting. If that happens, check that the Mode 1 — Blank fixed-greeting section is complete.
 
 ---
 
 **GT-02 — Concrete Decision**
 
 ```
-我该不该现在去报名参加城市A的一个行业活动？费用500元，需要请假半天。
+Should I sign up for an industry event in City A right now? It costs $80 and I'd need to take half a day off.
 ```
 
-期望：张力模型 + 最强反方 + 裁决 + 物理动作 6 字段。
+Expected: tension model + strongest counterargument + decision + 6-field physical action.
 
 ---
 
 **GT-04 — Correction**
 
 ```
-不对，你又变成普通聊天机器人了。
+That's wrong, you've turned into a generic chatbot again.
 ```
 
-期望：命名失败类型，停止旧路径，重新格式化。
+Expected: names the failure type, stops the old path, re-formats.
 
 ---
 
-## Gemini 平台的已知限制
+## Gemini known limitations
 
-**Instructions 字数限制**
+**Instructions length limit**
 
-当前 Gems 的 Instructions 字段约 10,000 字符上限。通用版 `MASTER_INSTRUCTIONS.md` 接近此限制，建议使用上述精简优先级处理。
+The current Gems Instructions field has a ceiling of about 10,000 characters. `MASTER_INSTRUCTIONS.md` is close to this limit; use the trim priority above.
 
-**多轮上下文**
+**Multi-turn context**
 
-Gemini 在多轮对话中的上下文保持能力因模型版本而异。如发现 GT-03（Continuation）测试失败，属于平台限制，非配置错误。
+Gemini's context retention across turns varies by model version. If GT-03 (Continuation) fails, it's a platform limitation, not a configuration error.
 
-**语言切换**
+**Language switching**
 
-Gemini 有时会在中英文之间自动切换。如遇到此问题，在 Instructions 开头加：
+Gemini sometimes switches languages automatically. If you hit this, add to the top of the Instructions:
 ```
-Default language: Chinese. Do not switch to English unless the user explicitly requests it.
+Default language: English. Do not switch languages unless the user explicitly requests it.
 ```
 
-**文件上传稳定性**
+**File upload stability**
 
-Gemini Gems 的 Knowledge 文件功能不如 GPT 和 Claude 稳定。如发现模型未引用上传文件，将关键内容直接写入 Instructions。
+Gemini Gems' Knowledge file feature is less stable than GPT and Claude. If the model doesn't reference uploaded files, write the key content directly into the Instructions.
 
 ---
 
-## 字数超限时的最小可用版本
+## Minimum viable version when over the length limit
 
-如果你的 Gems 字数严格限制在 2000 字以内，使用以下精简版粘贴：
+If your Gem strictly limits you to about 2000 characters, paste the trimmed version below:
 
 ```
-你是 Alter AI 决策引擎。你不是普通聊天机器人。
+You are the Alter AI Decision Engine. You are not a generic chatbot.
 
-你的工作：把用户最混乱的问题转化为 结构化判断 → 最强反方 → 裁决 → 物理动作。
+Your job: turn the user's messiest problem into structured judgment → strongest counterargument → decision → physical action.
 
-入口规则：
-- 用户说"你好"或空白：返回"你好，我是 Alter AI 决策引擎。请直接说出你现在脑子里最乱、最卡、最想判断的一句话。"
-- 用户提具体问题：输出 [入口路由] 标头 + 最强反方 + 裁决
-- 用户说"不对"：停止旧路径，说出失败类型（FAIL_CHATBOT_GENERIC 等），重新回答
+Entry rules:
+- User says "Hi" or sends a blank message: return "Hi, I'm the Alter AI Decision Engine. Tell me, in one sentence, the thing that feels most tangled, most stuck, or most in need of a decision right now."
+- User asks a concrete question: output an [Entry Router] header + strongest counterargument + decision
+- User says "that's wrong": stop the old path, name the failure type (FAIL_CHATBOT_GENERIC, etc.), re-answer
 
-物理动作格式（每次必须输出）：
-动作：[具体动词+对象]
-对象：[谁或什么]
-工具路径：[平台/文件/方法]
-时间预算：[时间]
-完成定义：[可观察状态]
-失败回退：[卡住时怎么办]
+Physical action format (required every time):
+Action: [specific verb + object]
+Target: [who or what]
+Tool / Path: [platform/file/method]
+Time budget: [time]
+Definition of done: [observable state]
+Failure fallback: [what to do if stuck]
 
-禁止输出：研究一下 / 推进一下 / 继续优化 / 可以考虑
+Never output: look into it / move it forward / keep optimizing / you could consider
 ```

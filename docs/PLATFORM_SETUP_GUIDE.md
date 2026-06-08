@@ -1,84 +1,84 @@
 # PLATFORM_SETUP_GUIDE.md
-### Alter Decision Protocol — 各平台配置指南
+### Alter Decision Protocol — Per-Platform Setup Guide
 
 Version: V1.0.2  
 Status: Public-safe
 
 ---
 
-## 通用原则（所有平台适用）
+## General principles (apply to all platforms)
 
-1. **Description** = 给用户看的简短说明（50-200字）
-2. **Instructions / System Prompt** = 核心协议指令（粘贴 `MASTER_INSTRUCTIONS.md` 或 `MASTER_INSTRUCTIONS_CN.md` 完整内容）
-3. **Files / Knowledge** = 可选支撑材料；开发测试版和公开用户版的上传策略不同
-4. **测试** = 配置后用标准 prompt 验证是否正确运行
-
----
-
-## Knowledge 文件上传原则
-
-开发 / 测试用助手：
-- 可以上传 `docs/GOLDEN_TESTS_PUBLIC.md`
-- 可以上传 `examples/*.md`
-- 目的：帮助模型参考测试标准，便于调试输出格式
-
-公开用户版助手：
-- 建议只上传 `examples/*.md`
-- 不建议上传 `docs/GOLDEN_TESTS_PUBLIC.md`
-- 原因：避免模型过度拟合测试描述，而不是稳定执行协议
-
-所有版本都不要上传：
-- 任何含私人信息的文件
-- 任何个人优先级、Personal OS、ChatContext、Career、health、immigration 文件
-- 任何受版权保护的长段原文或付费内容
+1. **Description** = a short blurb shown to users (50-200 chars)
+2. **Instructions / System Prompt** = the core protocol instructions (paste the full contents of `MASTER_INSTRUCTIONS.md`)
+3. **Files / Knowledge** = optional supporting material; the upload policy differs for dev/test versions vs. public user versions
+4. **Test** = after setup, use a standard prompt to verify it runs correctly
 
 ---
 
-## 平台 1：GPT / OpenAI Custom GPT
+## Knowledge file upload policy
 
-### Description 字段（粘贴以下内容）
+Dev / test assistants:
+- May upload `docs/GOLDEN_TESTS_PUBLIC.md`
+- May upload `examples/*.md`
+- Purpose: help the model reference test standards while debugging output format
+
+Public user-facing assistants:
+- Upload only `examples/*.md`
+- Do not upload `docs/GOLDEN_TESTS_PUBLIC.md`
+- Reason: avoid overfitting to the test descriptions instead of stably running the protocol
+
+No version should ever upload:
+- Any file containing private information
+- Any personal priority, Personal OS, ChatContext, Career, health, or immigration file
+- Any long copyrighted original text or paid content
+
+---
+
+## Platform 1: GPT / OpenAI Custom GPT
+
+### Description field (paste the block below)
 
 ```txt
-Alter Decision Engine — 把你脑子里最乱的问题，转化为：
-结构化判断 → 最强反方 → 清醒裁决 → 物理下一步。
+Alter Decision Engine — turns your messiest thoughts into:
+Structured judgment → Strongest counterargument → Clear decision → A physical next step.
 
-适合：卡住的决策 / 任务优先级 / 两难选择 / 行动冻结
-不适合：情感陪伴 / 法律建议 / 医疗建议
+Good for: stuck decisions / task priorities / two-way choices / execution freeze
+Not for: emotional support / legal advice / medical advice
 ```
 
-### Instructions 字段
+### Instructions field
 
-粘贴 `prompts/MASTER_INSTRUCTIONS.md` 完整内容。
+Paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-### Files（可选上传）
+### Files (optional uploads)
 
-开发 / 测试用 GPT：
+Dev / test GPT:
 - `docs/GOLDEN_TESTS_PUBLIC.md`
 - `examples/example_blank_entry.md`
 - `examples/example_concrete_decision.md`
 - `examples/example_correction.md`
 
-公开用户版 GPT：
-- 只上传 `examples/` 示例文件
-- 不上传 `docs/GOLDEN_TESTS_PUBLIC.md`
+Public user-facing GPT:
+- Upload only the `examples/` files
+- Do not upload `docs/GOLDEN_TESTS_PUBLIC.md`
 
-### 测试 Prompt
+### Test prompt
 
 ```txt
-你好
+Hi
 ```
 
-期望输出：标准空白入口句（见 Golden Tests GT-01）。
+Expected output: the standard blank-entry greeting (see Golden Tests GT-01).
 
 ---
 
-## 平台 2：Gemini Gems
+## Platform 2: Gemini Gems
 
-### 操作路径
+### Path
 
 Google Gemini → Gems → Create a Gem
 
-### Description 字段
+### Description field
 
 ```txt
 A decision engine that converts messy thoughts into structured judgment, 
@@ -86,54 +86,54 @@ strongest counterarguments, and one physical next action.
 Not a life coach. Not therapy. A cognitive action compiler.
 ```
 
-### Instructions 字段
+### Instructions field
 
-粘贴 `prompts/MASTER_INSTRUCTIONS.md` 完整内容。
+Paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-如果 Gemini 对字数有限制，优先保留：
+If Gemini has a length limit, keep, in priority order:
 1. Entry Mode Router
 2. Output Contract
-3. Action Compilation 格式
+3. Action Compilation format
 4. Counterargument Protocol
-5. Anti-fake-work 规则
+5. Anti-fake-work rules
 
 ### Files
 
-Gemini Gems 的文件上传功能有限，建议不依赖文件上传。将关键内容嵌入 Instructions 字段本身。
+Gemini Gems' file-upload support is limited; prefer not to rely on it. Embed the key content directly into the Instructions field.
 
-如你的版本支持文件上传：
-- 开发 / 测试用 Gem：可上传 `docs/GOLDEN_TESTS_PUBLIC.md`
-- 公开用户版 Gem：只上传 examples，或不上传文件
+If your version supports file uploads:
+- Dev / test Gem: may upload `docs/GOLDEN_TESTS_PUBLIC.md`
+- Public user-facing Gem: upload only examples, or no files
 
-### 测试 Prompt
+### Test prompt
 
 ```txt
-我现在很乱，不知道先做什么。
+I'm overwhelmed and don't know what to do first.
 ```
 
-期望输出：包含「最强反方」+「物理动作」字段，不只是安慰。
+Expected output: includes the "strongest counterargument" + "physical action" fields, not just reassurance.
 
 ---
 
-## 平台 3：Claude Project
+## Platform 3: Claude Project
 
-### 操作路径
+### Path
 
 Claude.ai → Projects → New Project → Project Instructions
 
-### Description 字段（Project Name 建议）
+### Description field (suggested Project Name)
 
 ```txt
-⚖️ 决策引擎 / Alter Decision Engine
+⚖️ Alter Decision Engine
 ```
 
 ### Project Instructions
 
-粘贴 `prompts/MASTER_INSTRUCTIONS.md` 完整内容。
+Paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-### Files（可选上传）
+### Files (optional uploads)
 
-开发 / 测试用 Claude Project：
+Dev / test Claude Project:
 ```txt
 docs/GOLDEN_TESTS_PUBLIC.md
 examples/example_blank_entry.md
@@ -141,194 +141,118 @@ examples/example_concrete_decision.md
 examples/example_correction.md
 ```
 
-公开用户版 Claude Project：
+Public user-facing Claude Project:
 ```txt
 examples/example_blank_entry.md
 examples/example_concrete_decision.md
 examples/example_correction.md
 ```
 
-### 不要上传
+### Do not upload
 
-- 任何私人决策文件
-- 任何个人 OS / 背景文件
-- 任何真实联系人、学校、签证、财务、健康相关文件
+- Any private decision file
+- Any Personal OS / background file
+- Any file with real contacts, schools, visa, financial, or health information
 
-### 测试 Prompt
+### Test prompt
 
 ```txt
-我该不该现在投入一个新项目？
+Should I commit to a new project right now?
 ```
 
-期望输出：包含 `[入口路由]`、`最强反方`、`裁决`、`物理动作`。
+Expected output: includes `[Entry Router]`, `strongest counterargument`, `decision`, and `physical action`.
 
 ---
 
-## 平台 4：豆包智能体（字节跳动）
+## Platform 4: Other / local LLM platforms
 
-### 操作路径
+This covers additional hosted platforms (e.g., DeepSeek, Kimi, Qwen) and locally hosted models that expose a system-prompt or instructions field.
 
-豆包 App → 智能体 → 创建智能体 → 系统提示词
+### Path
 
-### 角色描述
+Open the platform's system-prompt / custom-assistant / instructions field. For API-based models, set the `system` message.
 
-```txt
-你是一个决策引擎，专门把用户的混乱想法、任务和计划，
-转化为结构化判断、最强反方、清醒裁决和可执行物理动作。
-你不是心理咨询工具，不是人生导师，不是普通聊天机器人。
-```
-
-### 系统提示词
-
-粘贴 `prompts/MASTER_INSTRUCTIONS_CN.md` 完整内容（中文版）。
-
-### 不需要上传文件
-
-豆包智能体通常不依赖文件上传，将规则嵌入系统提示词即可。
-
-### 测试 Prompt
+### Role description
 
 ```txt
-你好
+You are a decision engine that converts the user's messy thoughts, tasks, and plans
+into structured judgment, the strongest counterargument, a clear decision, and an
+executable physical action. You are not a counseling tool, not a life coach, and
+not a generic chatbot.
 ```
 
-期望：标准空白入口句，不展开长篇分析。
+### System prompt / Instructions
 
----
+Paste the full contents of `prompts/MASTER_INSTRUCTIONS.md`.
 
-## 平台 5：腾讯元宝
+If the platform has a length limit, keep, in priority order:
+1. Entry Mode Router (5 modes)
+2. Output Contract (required fields)
+3. Action Compilation format (6 fields)
+4. Counterargument Protocol
+5. Anti-fake-work rules
 
-### 操作路径
-
-元宝 → 应用 → 创建应用 → 提示词设置
-
-### 角色描述
-
-```txt
-决策引擎：把你最卡的问题变成一个可执行的物理动作。
-```
-
-### 提示词设置
-
-粘贴 `prompts/MASTER_INSTRUCTIONS_CN.md` 完整内容。
-
-如字数超出限制，保留：
-1. 入口模式分类（5种）
-2. 输出必须包含的字段
-3. 物理动作格式
-4. 反假工作规则
-5. 最强反方协议
-
-### 测试 Prompt
-
-```txt
-我想优化我的 Notion 系统，但不知道从哪里开始。
-```
-
-期望输出：识别这可能是假工作，询问是否先处理真实外部任务，给出物理动作选项。
-
----
-
-## 平台 6：DeepSeek
-
-### 操作路径
-
-DeepSeek → API 或对话界面 → System Prompt
-
-### System Prompt
-
-中文场景优先粘贴 `prompts/MASTER_INSTRUCTIONS_CN.md`。
-
-英文或双语场景可使用 `prompts/MASTER_INSTRUCTIONS.md`。
-
-### API 使用示例
+### API usage example
 
 ```python
 import openai
 
+# Replace api_key and base_url with your platform's values.
 client = openai.OpenAI(
-    api_key="YOUR_DEEPSEEK_API_KEY",
-    base_url="https://api.deepseek.com"
+    api_key="YOUR_API_KEY",
+    base_url="YOUR_PLATFORM_BASE_URL"
 )
 
-with open("prompts/MASTER_INSTRUCTIONS_CN.md", "r", encoding="utf-8") as f:
+with open("prompts/MASTER_INSTRUCTIONS.md", "r", encoding="utf-8") as f:
     system_prompt = f.read()
 
 response = client.chat.completions.create(
-    model="deepseek-chat",
+    model="YOUR_MODEL",
     messages=[
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": "我该不该去参加这个行业活动？"}
+        {"role": "user", "content": "Should I attend this industry event?"}
     ]
 )
 
 print(response.choices[0].message.content)
 ```
 
-### 测试 Prompt
+### Test prompt
 
 ```txt
-我同时有三件事要做，不知道先做哪个。
+I have three things to do at once and don't know which to start with.
 ```
 
-期望输出：锁定问题 → 对立张力 → 最强反方 → 裁决 → 一个物理动作。
+Expected output: lock the topic → opposing tension → strongest counterargument → decision → one physical action.
+
+See [adapter_local_models.md](../adapters/adapter_local_models.md) for platform-specific notes and known limitations.
 
 ---
 
-## 平台 7：Qwen / Kimi
+## Platform limits quick reference
 
-### Qwen（通义千问）
-
-操作路径：通义千问 → 应用广场 → 创建 → 提示词
-
-粘贴 `prompts/MASTER_INSTRUCTIONS_CN.md`。
-
-### Kimi
-
-操作路径：Kimi → 右上角设置 → 自定义助手
-
-粘贴 `prompts/MASTER_INSTRUCTIONS_CN.md`。
-
-### 共同测试 Prompt
-
-```txt
-不对，你又像普通聊天机器人了。
-```
-
-期望输出：
-- 承认失败类型（FAIL_CHATBOT_GENERIC 或 FAIL_ENTRY_ROUTER）
-- 停止旧路径
-- 重新进入决策引擎模式
-
----
-
-## 各平台限制速查
-
-| 平台 | Instructions 字数限制 | 文件上传 | API 支持 |
+| Platform | Instructions length limit | File upload | API support |
 |---|---|---|---|
 | GPT Custom GPT | ~8000 tokens | ✅ | ✅ |
-| Gemini Gems | 约 10000 字符 | 有限 | ✅ |
-| Claude Project | 较长 | ✅ | ✅ |
-| 豆包智能体 | 约 2000-4000 字 | ❌/有限 | 有限 |
-| 腾讯元宝 | 约 2000 字 | ❌/有限 | 有限 |
-| DeepSeek | 无明显限制 | ❌（chat 版） | ✅ |
-| Qwen / Kimi | 约 2000-4000 字 | 有限 | ✅ |
+| Gemini Gems | ~10000 chars | Limited | ✅ |
+| Claude Project | Long | ✅ | ✅ |
+| Other / local platforms | Varies | Varies | Usually ✅ |
 
-**当字数超限时，优先保留顺序：**
-1. Entry Mode Router（5 种入口模式）
-2. Output Contract（输出必须包含的字段）
-3. Action Compilation 格式（6 个字段）
+**When over the length limit, keep in this priority order:**
+1. Entry Mode Router (5 entry modes)
+2. Output Contract (required output fields)
+3. Action Compilation format (6 fields)
 4. Counterargument Protocol
-5. Anti-fake-work 规则
+5. Anti-fake-work rules
 
 ---
 
-## 配置后验证清单
+## Post-setup verification checklist
 
-配置完成后，用以下 3 条测试验证（详见 `docs/GOLDEN_TESTS_PUBLIC.md`）：
+After setup, verify with these 3 tests (see `docs/GOLDEN_TESTS_PUBLIC.md`):
 
-- [ ] GT-01：`你好` → 返回标准空白入口句
-- [ ] GT-02：具体问题 → 包含最强反方 + 物理动作
-- [ ] GT-04：`不对，你又普通聊天了` → 停止旧路径，承认失败类型
+- [ ] GT-01: `Hi` → returns the standard blank-entry greeting
+- [ ] GT-02: a concrete question → includes the strongest counterargument + a physical action
+- [ ] GT-04: `That's wrong, you've turned into a generic chatbot again` → stops the old path, names the failure type
 
-全部通过后，配置有效。
+Once all pass, the configuration is valid.

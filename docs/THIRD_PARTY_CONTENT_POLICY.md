@@ -1,132 +1,132 @@
 # THIRD_PARTY_CONTENT_POLICY.md
-### Alter Decision Protocol — 第三方内容使用政策
+### Alter Decision Protocol — Third-Party Content Policy
 
-版本：V1.0  
-状态：Public-safe · 适用于本 repo 所有贡献者
-
----
-
-## 核心原则
-
-开源不等于可以无限使用受版权保护的内容。
-
-本项目的所有文件——包括 prompts、docs、examples、tests 和 adapters——必须符合以下内容政策。任何不符合本政策的 PR 将被拒绝。
+Version: V1.0  
+Status: Public-safe · Applies to all contributors to this repo
 
 ---
 
-## 第三方内容使用规则
+## Core principle
 
-### 1. 禁止复制的内容
+Open-source does not mean unlimited use of copyrighted content.
 
-以下内容**绝对不得出现**在本 repo 的任何文件中：
+All files in this project — including prompts, docs, examples, tests, and adapters — must comply with the content policy below. Any PR that does not comply will be rejected.
 
-- 书籍、论文、课程的大段原文（超过两句的直接引用）
-- 付费课程、付费工具、付费订阅产品的专有内容
-- 受版权保护的框架名称作为本项目的"核心方法"（除非自有改写并注明来源）
-- 他人完整提示词包、系统指令（除非明确 MIT 或类似开源授权）
-- 歌词、剧本、小说段落
-- 任何标注"© 版权所有"的原文内容
+---
 
-### 2. 允许的引用方式
+## Third-party content rules
 
-允许以下形式使用第三方思想：
+### 1. Content that must not be copied
 
-| 使用方式 | 是否允许 | 要求 |
+The following **must never appear** in any file in this repo:
+
+- Long original passages from books, papers, or courses (direct quotations longer than two sentences)
+- Proprietary content from paid courses, paid tools, or paid subscription products
+- Copyrighted framework names presented as this project's "core method" (unless rewritten in your own words with attribution)
+- Other people's complete prompt packs or system instructions (unless clearly MIT or similarly open-licensed)
+- Song lyrics, scripts, or novel excerpts
+- Any original text marked "© All rights reserved"
+
+### 2. Permitted citation styles
+
+The following uses of third-party ideas are permitted:
+
+| Usage | Allowed? | Requirement |
 |---|---|---|
-| 用自有语言重写的思想 | ✅ | 不需要额外注明，除非直接引用了原话 |
-| 短引用（1-2 句以内） | ✅ | 必须注明来源（作者/书名/年份） |
-| 概念参考（如"参考了X理论"） | ✅ | 注明来源，不复制原文 |
-| 3 句以上原文段落 | ❌ | 无论是否注明来源 |
-| 付费内容原文 | ❌ | 无论来源 |
+| Ideas rewritten in your own words | ✅ | No extra attribution needed unless you quote the original directly |
+| Short quotes (within 1-2 sentences) | ✅ | Must cite the source (author/title/year) |
+| Concept reference (e.g., "drawing on theory X") | ✅ | Cite the source, do not copy the original text |
+| Original passages of 3+ sentences | ❌ | Regardless of attribution |
+| Paid-content original text | ❌ | Regardless of source |
 
-### 3. 人物 Lens（认知视角）的使用规则
+### 3. Rules for "persona lenses" (cognitive viewpoints)
 
-本协议使用"人物 lens"作为叙事入口（如用某人的思维视角引导判断）。
+This protocol uses "persona lenses" as a narrative entry point (e.g., using someone's mode of thinking to guide judgment).
 
-**允许：**
-- 将某人的公开思想以自有语言重新表达
-- 注明灵感来源（"受 X 影响"）
-- 将知名公共知识人物的核心思想概括为一句观点
+**Allowed:**
+- Re-expressing someone's public ideas in your own words
+- Citing the inspiration source ("influenced by X")
+- Summarizing a well-known public thinker's core idea into a single viewpoint
 
-**不允许：**
-- 搬运某人的演讲、书籍、课程原文
-- 把某人的思想与其名字绑定后直接复制
+**Not allowed:**
+- Reproducing the original text of someone's talk, book, or course
+- Copying someone's ideas verbatim and binding them to that person's name
 
-**示例：**
+**Example:**
 
-不可用（复制原话）：
+Not allowed (copying the original quote):
 ```
-Munger: "Show me the incentive and I'll show you the outcome." [直接引用，超过1句]
-```
-
-可用（自有改写 + 短引用）：
-```
-Munger 视角：激励结构决定行为。在评估任何计划前，先问：
-执行这个计划的人，他的激励是什么？
+Munger: "Show me the incentive and I'll show you the outcome." [direct quote, more than 1 sentence]
 ```
 
----
-
-## AI 生成内容的版权注意事项
-
-当贡献者使用 AI 工具（GPT、Claude、Gemini 等）生成内容并提交时：
-
-1. 贡献者须确认 AI 生成内容不包含第三方受保护原文
-2. 贡献者对提交内容的合规性负责
-3. 如发现 AI 生成内容包含疑似受版权保护的段落，应重写或删除
-
----
-
-## 外部思想引用格式
-
-如需在文档中引用外部研究或思想，使用以下格式：
-
+Allowed (own rewrite + short quote):
 ```
-参考来源：[作者/机构], [作品名], [年份]（如可公开访问，提供链接）
-本段为作者自有改写，非原文引用。
+Munger lens: incentive structure determines behavior. Before evaluating any plan,
+ask: what is the incentive of the person executing it?
 ```
 
 ---
 
-## 数据与研究引用
+## Copyright notes for AI-generated content
 
-如需引用统计数据、研究结论：
+When contributors use AI tools (GPT, Claude, Gemini, etc.) to generate content and submit it:
 
-1. 注明来源（机构、报告名、年份）
-2. 只引用数字或结论，不复制原文段落
-3. 如数据可能已过时，加注"截至 [年份]，请自行核实最新数据"
-
----
-
-## 发现违规内容
-
-如果你在本 repo 中发现疑似版权违规内容：
-
-1. 提交 Issue，标注文件路径和具体内容
-2. 说明你认为该内容违规的原因
-3. 维护者将在 5 个工作日内处理
+1. Contributors must confirm the AI-generated content contains no protected third-party text
+2. Contributors are responsible for the compliance of what they submit
+3. If AI-generated content is found to contain suspected copyrighted passages, it should be rewritten or removed
 
 ---
 
-## 本政策不适用的情况
+## External idea citation format
 
-本政策规范的是**内容引用**，不是使用场景限制。
+To cite external research or ideas in a document, use this format:
 
-MIT License 下，任何人可以把本协议的 prompts 用于商业用途，嵌入自有产品，或修改后再发布——只要：
-
-1. 遵守 MIT License 条款
-2. 自己使用时不向第三方平台引入受版权保护的外部内容
-3. 使用第三方 LLM 平台时遵守该平台的服务条款
+```
+Source: [author/institution], [work title], [year] (provide a link if publicly accessible)
+This passage is the author's own rewrite, not a direct quotation.
+```
 
 ---
 
-## 平台服务条款提示
+## Data and research citation
 
-将本协议部署到第三方 LLM 平台时，数据处理和内容政策以该平台的服务条款为准。
+To cite statistics or research conclusions:
 
-本 repo 不对以下情况负责：
-- 第三方平台的数据存储和隐私政策
-- AI 模型生成内容的准确性
-- 用户将 AI 输出用于具体决策产生的后果
+1. Cite the source (institution, report name, year)
+2. Quote only the numbers or conclusions, do not copy original passages
+3. If the data may be outdated, add "as of [year], please verify the latest data yourself"
 
-本协议提供的是**决策结构**，不是决策结论。用户对自己的决定负责。
+---
+
+## Reporting violating content
+
+If you find suspected copyright-violating content in this repo:
+
+1. Open an Issue noting the file path and the specific content
+2. Explain why you believe the content is in violation
+3. Maintainers will respond within 5 business days
+
+---
+
+## When this policy does not apply
+
+This policy governs **content citation**, not usage scenarios.
+
+Under the MIT License, anyone may use this protocol's prompts commercially, embed them in their own products, or modify and redistribute them — as long as:
+
+1. They comply with the MIT License terms
+2. They do not introduce copyrighted external content into third-party platforms during their own use
+3. They comply with the terms of service of any third-party LLM platform they use
+
+---
+
+## Platform terms-of-service note
+
+When deploying this protocol to a third-party LLM platform, data handling and content policy are governed by that platform's terms of service.
+
+This repo is not responsible for:
+- The data storage and privacy policies of third-party platforms
+- The accuracy of AI-generated content
+- The consequences of users acting on AI output for specific decisions
+
+This protocol provides a **decision structure**, not a decision conclusion. Users are responsible for their own decisions.

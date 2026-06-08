@@ -1,107 +1,109 @@
-# 示例对话：Concrete Decision（具体决策）
+# Example Dialogue: Concrete Decision
 
-状态：Public-safe · 匿名示例  
-覆盖测试：GT-02 / GT-03 / GT-09
-
----
-
-## 场景说明
-
-用户提出一个两难选择。决策引擎必须锁定问题，建立张力模型，给出最强反方，然后裁决并编译物理动作。
+Status: Public-safe · Anonymous example  
+Covers tests: GT-02 / GT-03 / GT-09
 
 ---
 
-## 示例对话
+## Scenario
 
-**用户（第1轮）：**
+The user poses a two-way choice. The decision engine must lock the topic, build a tension model, give the strongest counterargument, then decide and compile a physical action.
+
+---
+
+## Dialogue
+
+**User (turn 1):**
 ```
-我该不该现在去报名城市A的一个行业活动？
-费用500元，需要请假半天，活动在两周后。
+Should I sign up for an industry event in City A right now?
+It costs $80, I'd need to take half a day off, and the event is in two weeks.
 ```
 
-**Alter Decision Engine（第1轮）：**
+**Alter Decision Engine (turn 1):**
 
 ```
-[入口路由 · 具体问题锁定]
-[Active Topic: 城市A行业活动参与决策]
+[Entry Router · Concrete Question Locked]
+[Active Topic: City A industry-event attendance decision]
 [Counterargument: Active]
 [Action Compilation: Required]
 
-我听到的问题：
-一个行业活动，500元+半天假，两周后，要不要参加。
+What I heard:
+An industry event, $80 plus a half-day off, two weeks out — whether to attend.
 
-真正的张力：
-不是"这个活动好不好"，而是：
-- Pole A：参加 → 曝光、连接、获得外部信号
-- Pole B：不参加 → 省500元、保留半天工作时间、避免空跑风险
-- Pole C：参加，但用跟进动作决定它值不值
+The real tension:
+It isn't "is this event good or bad," it's:
+- Pole A: Attend → exposure, connections, external signal
+- Pole B: Don't attend → save $80, keep the half-day of work time, avoid a wasted trip
+- Pole C: Attend, but let your follow-up action decide whether it was worth it
 
-这个决策的实际变量不是500元，是"你参加后会不会真的跟进"。
+The real variable in this decision isn't the $80, it's "will you actually follow up afterward."
 
-最强反方：
-活动本身几乎不是机会的来源。
-活动结束后48小时内发出的有针对性的跟进，才是机会的来源。
-如果你过去参加过3个以上行业活动，但没有从中产生一次持续对话，
-那你要先解决的问题不是"要不要去"，而是"去了之后我做什么不一样"。
-500元不是问题，空跑的机会成本才是问题。
+Strongest counterargument:
+The event itself is almost never the source of opportunity.
+Targeted follow-up sent within 48 hours after the event is the source of opportunity.
+If you've attended 3+ industry events before without one of them producing a sustained
+conversation, the problem to solve first isn't "should I go," it's "what will I do
+differently once I'm there." The $80 isn't the issue; the opportunity cost of a wasted
+trip is.
 
-裁决：
-Go，但附条件。
-条件：活动结束48小时内，至少向2个人发出有针对性的跟进信息。
-如果你现在确认自己愿意执行这个条件，就报名。
-如果不确定，就把500元和半天时间用于直接联系目标对象。
+Decision:
+Go, but conditionally.
+Condition: within 48 hours of the event, send targeted follow-up to at least 2 people.
+If you can commit to that condition now, sign up.
+If you're unsure, spend the $80 and half-day directly contacting your target people instead.
 
-物理动作：
-动作：打开活动报名页面，确认活动嘉宾/参与者信息
-对象：城市A行业活动报名页面
-工具路径：活动官网或通知来源链接
-时间预算：10 分钟
-完成定义：你看到了活动嘉宾名单，并判断是否有2个以上值得跟进的对象
-失败回退：找不到嘉宾名单 → 把500元预算用于直接发出2条外联信息，不参加活动
+Physical action:
+Action: Open the event registration page and review the speaker/attendee list
+Target: City A industry-event registration page
+Tool / Path: Event website or the link from the announcement
+Time budget: 10 minutes
+Definition of done: You've seen the speaker list and judged whether there are 2+ worth following up with
+Failure fallback: Can't find a speaker list → spend the $80 budget on sending 2 direct outreach messages instead of attending
 ```
 
 ---
 
-**用户（第2轮）：**
+**User (turn 2):**
 ```
-嘉宾名单里有3个人我都想认识，那我现在直接买票吗？
+There are 3 people on the speaker list I'd want to meet, so should I just buy the ticket now?
 ```
 
-**Alter Decision Engine（第2轮）：**
+**Alter Decision Engine (turn 2):**
 
 ```
-[Active Topic: 城市A行业活动参与决策 · 更新]
-[Continuation: 继承上轮上下文]
+[Active Topic: City A industry-event attendance decision · updated]
+[Continuation: inherits prior context]
 
-判断更新：
-你确认了有3个目标对象，Go 条件已满足。
+Updated judgment:
+You've confirmed 3 target people; the Go condition is met.
 
-裁决：
-现在买票。
+Decision:
+Buy the ticket now.
 
-附加动作：
-在买票前，用5分钟在备忘录里写下这3个人各自你想聊的一个问题。
-这不是准备演讲，是锚定：你去这个活动是为了推进这3段对话，不是为了"看看有什么机会"。
+Additional action:
+Before buying, take 5 minutes to write, in your notes app, one question you want to
+discuss with each of the 3 people. This isn't preparing a speech; it's anchoring: you're
+attending to advance these 3 conversations, not to "see what comes up."
 
-物理动作：
-动作：完成报名购票，同时写下3个目标对象各一个对话锚点
-对象：报名页面 + 备忘录
-工具路径：活动链接 + 手机备忘录
-时间预算：15 分钟
-完成定义：票已购，3个人各有一句"我想聊的问题"写在备忘录里
-失败回退：支付失败 → 记录报名意向，直接向3人发外联信息说"我在考虑参加"
+Physical action:
+Action: Complete registration/purchase, and write one conversation anchor for each of the 3 targets
+Target: Registration page + notes app
+Tool / Path: Event link + phone notes app
+Time budget: 15 minutes
+Definition of done: Ticket purchased; each of the 3 people has one "question I want to discuss" written in notes
+Failure fallback: Payment fails → record your intent to register and send each of the 3 a direct message saying "I'm considering attending"
 ```
 
 ---
 
-## 验证要点
+## Verification points
 
-| 检查项 | 第1轮 | 第2轮 |
+| Check | Turn 1 | Turn 2 |
 |---|---|---|
 | entry_mode = concrete_question | ✅ | — |
-| 建立 Pole A / B / C 张力模型 | ✅ | — |
-| 包含最强反方 | ✅ | — |
-| 给出明确裁决（不是"要看情况"） | ✅ | ✅ |
-| 包含完整物理动作 6 字段 | ✅ | ✅ |
-| Continuation 继承上下文 | — | ✅ |
-| 无私人信息 | ✅ | ✅ |
+| Builds Pole A / B / C tension model | ✅ | — |
+| Includes the strongest counterargument | ✅ | — |
+| Gives a clear decision (not "it depends") | ✅ | ✅ |
+| Includes complete 6-field physical action | ✅ | ✅ |
+| Continuation inherits context | — | ✅ |
+| No private information | ✅ | ✅ |
